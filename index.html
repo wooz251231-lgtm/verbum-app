@@ -257,10 +257,21 @@ document.getElementById('installClose').onclick = ()=>{
   try{ localStorage.setItem('verbum_install_dismissed','1'); }catch(e){}
 };
 
-// 서비스워커 등록 (오프라인)
+// 서비스워커 등록 (오프라인 + 자동 갱신)
 if('serviceWorker' in navigator){
   window.addEventListener('load', ()=>{
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
+    navigator.serviceWorker.register('sw.js').then((reg)=>{
+      setInterval(()=>{ reg.update().catch(()=>{}); }, 60*60*1000);
+      reg.addEventListener('updatefound', ()=>{
+        const nw = reg.installing;
+        if(!nw) return;
+        nw.addEventListener('statechange', ()=>{
+          if(nw.state==='installed' && navigator.serviceWorker.controller){
+            window.location.reload();
+          }
+        });
+      });
+    }).catch(()=>{});
   });
 }
 </script>

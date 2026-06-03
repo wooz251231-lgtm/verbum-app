@@ -1,5 +1,5 @@
 // 매일의 말씀 · 서비스워커 (오프라인 지원)
-const CACHE = 'verbum-v1';
+const CACHE = 'verbum-v2';
 const ASSETS = [
   './',
   './index.html',
